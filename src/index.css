@@ -1,0 +1,50 @@
+
+/* fonts */
+@font-face {
+  font-family: IBMPlexSans;
+  src: url(./assets/fonts/IBM/IBMPlexSans-Regular.ttf);
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: IBMPlexSans;
+  src: url(./assets/fonts/IBM/IBMPlexSans-Bold.ttf);
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: IBMPlexSans;
+  src: url(./assets/fonts/IBM/IBMPlexSans-Light.ttf);
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: IBMPlexSans;
+  src: url(./assets/fonts/IBM/IBMPlexSans-SemiBold.ttf);
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: IBMPlexSans;
+  src: url(./assets/fonts/IBM/IBMPlexSans-Medium.ttf);
+  font-weight: 500;
+}
+
+body {
+  font-family: 'IBMPlexSans !important';
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .escription {
+    font-size: 20px !important;
+  }
+  
+  h6 {
+    font-size: 15px !important;
+  }
+
+  .days-box {
+    
+  }
+}
