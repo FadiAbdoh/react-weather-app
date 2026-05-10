@@ -4,10 +4,18 @@ import { Box, InputBase, Paper } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from 'react-i18next'; // 1. استيراد المكتبة
+import { useState } from 'react';
 
 export default function Header(props) {
     const { t, i18n } = useTranslation(); // 2. استدعاء الدالة
 
+    const [inputValue, setInputValue] = useState('');
+    const handleSearch = (e) => {
+        if (e.key === 'Enter' && inputValue.trim() !== "") {
+            props.setCity(inputValue); // تحديث المدينة في المكون الأب
+            setInputValue('');
+        }
+    };
     return (
         <Box sx={{}}>
             <Paper sx={{
@@ -31,11 +39,16 @@ export default function Header(props) {
                     ml: i18n.language === 'en' ? '10px' : 0,
                     mr: i18n.language === 'ar' ? '10px' : 0,
                     color: 'text.primary',
-                    fontSize: '0.95rem'
+                    fontSize: '0.95rem',
                 }}
                 // 3. استخدام الترجمة للـ Placeholder
-                placeholder={t('search_placeholder')}
+                placeholder={(inputValue) ? (inputValue) : t('search_placeholder')}
                 inputProps={{ 'aria-label': 'search city' }}
+                value={inputValue}
+                onChange={(e) => {
+                    setInputValue(e.target.value)
+                }}
+                onKeyDown={handleSearch}
                 />
 
                 <TuneIcon sx={{

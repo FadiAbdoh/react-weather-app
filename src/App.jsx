@@ -4,6 +4,7 @@ import './App.css'
 import { ThemeProvider, CssBaseline, createTheme, Container} from '@mui/material';
 import { getAppTheme } from './components/theme';
 import { useState, useEffect, useMemo } from 'react';
+import { Alert, Snackbar } from '@mui/material';
 
 import axios from 'axios';
 
@@ -39,7 +40,7 @@ function App() {
   // SETTING MODAL
   const [openSettings, setOpenSettings] = useState(false);
 
-  const { i18n } = useTranslation();
+  const {t , i18n } = useTranslation();
 
   // API 
   const [info, setInfo] = useState({
@@ -56,34 +57,38 @@ function App() {
   })
   const [forecast, setForecast] = useState([]);
   
+  const [ city, setCity ] = useState('Amman');
+
+  const [error, setError] = useState(false);
+
   useEffect(() => {
     
     const API_KEY = "9f5fbae96821129460a3d5e77fd06d2c";
-    const lat = 31.963158;
-    const lon = 35.930359;
+    const q = city;
     const currentLang = i18n.language;
+    if (!q) return;
     ////CURRENT DAY
     axios.get("https://api.openweathermap.org/data/2.5/weather", {
       params: {
-        lat: lat,
-        lon: lon,
+        q: q,
         appid: API_KEY,
-        lang: currentLang
-
+        lang: currentLang,
+        units: 'metric',
       }
     }
   )
     .then(function (response) {
       // console.log(response);
+      setError(false);
       const data = response.data;
       const picture = data.weather[0].icon;
 
       setInfo({ 
-        temp: Math.round(data.main.temp - 272.15),
-        feels_like: Math.round(data.main.feels_like - 272.15),
+        temp: Math.round(data.main.temp),
+        feels_like: Math.round(data.main.feels_like),
         humidity: Math.round(data.main.humidity),
-        temp_max: Math.round(data.main.temp_max - 272.15),
-        temp_min: Math.round(data.main.temp_min - 272.15),
+        temp_max: Math.round(data.main.temp_max),
+        temp_min: Math.round(data.main.temp_min),
         pressure: data.main.pressure,
         weahterMain: data.weather[0].main,
         wDescription: data.weather[0].description,
@@ -91,9 +96,11 @@ function App() {
         windSpeed: data.wind.speed,
         
       })
+      // console.log(info);
     })
     .catch(function (error) {
-      console.log(error);
+      console.error("City not found or API error", error)
+      setError(true);
     })
     .finally(function () {
       // always executed
@@ -103,10 +110,10 @@ function App() {
     axios.get("https://api.openweathermap.org/data/2.5/forecast",
       {
         params: {
-          lat: lat,
-          lon: lon,
+          q: q,
           appid: API_KEY,
-          lang: currentLang
+          lang: currentLang,
+          units: 'metric',
         }
       }
     ).then((response) => {
@@ -116,12 +123,17 @@ function App() {
     })
     .catch(err => console.error("Error in forecast:", err));
   
-  }, [i18n.language])
+  }, [city, i18n.language])
 
   useEffect(() => {
     const currentLang = i18n.language || localStorage.getItem("i18nextLng") || "en";
     document.body.dir = currentLang.startsWith('ar') ? 'rtl' : 'ltr';
   }, [i18n.language]);
+
+  const handleCloseError = (event, reason) => {
+    if (reason === 'clickaway') return;
+    setError(false);
+  };
 
   return (
     <>
@@ -132,10 +144,10 @@ function App() {
             pb: '18px'
           }}>
           <nav>
-            <Header openSetting={setOpenSettings}/>
+            <Header openSetting={setOpenSettings} city={city} setCity={setCity}/>
           </nav>
           <main>
-              <CurrentWeather info={info} />
+              <CurrentWeather info={info} city={city}/>
               <Forecast7Days forecastArray={forecast} />
               <SettingsModal 
                 open={openSettings} 
@@ -145,6 +157,17 @@ function App() {
               />
               
           </main>
+          <Snackbar 
+            open={error} 
+            autoHideDuration={4000} 
+            onClose={handleCloseError}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+          >
+            <Alert onClose={handleCloseError} severity="error" variant="filled" sx={{ width: '100%' }}>
+              {t('city_not_found')} {/* ترجمة: "المدينة غير موجودة!" */}
+            </Alert>
+          </Snackbar>
+
         </Container>
         <footer></footer>
       </ThemeProvider>
@@ -154,29 +177,3 @@ function App() {
 
 export default App
 
-
-{/**
-  <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Box sx={{ 
-        minHeight: '100vh', 
-        p: 2, 
-        transition: '0.3s',
-        background: theme.palette.background.default 
-        }}>
-          <Container maxWidth="sm">
-            <Header onOpenSettings={() => setOpenSettings(true)} />
-            <CurrentWeather />
-            <Forecast7Days />
-            
-            <SettingsModal 
-              open={openSettings} 
-              onClose={() => setOpenSettings(false)} 
-              currentMode={mode}
-              setMode={toggleTheme}
-            />
-          </Container>
-        </Box>
-      </ThemeProvider>
-  
-  */}

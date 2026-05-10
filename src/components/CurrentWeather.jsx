@@ -1,13 +1,30 @@
 
 
-import { Typography, Box, Grid } from '@mui/material';
+import { Typography, Box, Grid, Stack } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import LocationCityIcon from '@mui/icons-material/LocationCity';
 
-export default function CurrentWeather({ info }) {
+export default function CurrentWeather({ info, city }) {
     const { t } = useTranslation();
 
     return (
         <Box sx={{ textAlign: 'center', margin: '30px 0px' }}>
+            <Stack direction={'row'} sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '10px'
+            }}>
+                <Typography variant='h1' sx={{
+                    textTransform: 'capitalize',
+                    fontSize: '20px',
+                    mb: '20px',
+                    fontWeight: 'bold',
+                    color: 'text.primary'
+                }}>
+                    {city}
+                </Typography>
+                <LocationCityIcon></LocationCityIcon>
+            </Stack>
             {/* وصف الطقس والأيقونة */}
             <Typography 
                 variant='h6' 
@@ -18,7 +35,8 @@ export default function CurrentWeather({ info }) {
                     justifyContent: 'center',
                     alignItems: 'center',
                     gap: '10px',
-                    textTransform: 'capitalize'
+                    textTransform: 'capitalize',
+                    backgroundColor: 'background.paper'
                 }}
             >
                 {info.wDescription}
@@ -26,7 +44,7 @@ export default function CurrentWeather({ info }) {
             </Typography>
 
             {/* درجة الحرارة الكبيرة */}
-            <Typography variant='h1' sx={{ fontSize: { xs: '5rem', md: '7rem' }, fontWeight: 500 }}>
+            <Typography variant='h1' sx={{ fontSize: { xs: '5rem', md: '7rem' }, fontWeight: 500, backgroundColor: 'background.paper' }}>
                 {info.temp}°
             </Typography>
 

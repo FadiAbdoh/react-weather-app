@@ -59,7 +59,7 @@ const Forecast7Days = ({ forecastArray }) => {
                         {/* درجة الحرارة */}
                         <Typography fontWeight="bold" sx={{ minWidth: '30px', textAlign: 'right' }}>
                             
-                            {Math.round(item.main.temp - 273.15)}°
+                            {Math.round(item.main.temp)}°
                         </Typography>
                     </Paper>
                 ))}

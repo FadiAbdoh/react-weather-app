@@ -18,7 +18,7 @@ const resources = {
             "dark": "Dark",
             "light": "Light",
             "search_placeholder": "Search city...",
-            
+            "city_not_found": 'City Not Founded',
         }
     },
     ar: {
@@ -35,7 +35,8 @@ const resources = {
             "theme": "المظهر",
             "dark": "داكن",
             "light": "فاتح",
-            "search_placeholder": "ابحث عن مدينة..."
+            "search_placeholder": "ابحث عن مدينة...",
+            "city_not_found": 'المدينة غير موجودة',
         }
     }
 };
